@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMP IGS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#f4f7fb;
+    color:#333;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+header{
+    background:linear-gradient(135deg,#ff0000,#1e3d72);
+    color:white;
+    padding:1rem 0;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:1.4rem;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.cta-button{
+    background:#ff6b35;
+    padding:0.7rem 1.3rem;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+/* SLIDER UTAMA */
+.slider-header{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+.slides{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slides.active{
+    opacity:1;
+}
+
+.slides img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(50%);
+}
+
+.slide-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+}
+
+.slide-text h1{
+    font-size:4rem;
+}
+
+.slide-text p{
+    font-size:1.3rem;
+}
+
+/* UMUM */
+section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.4rem;
+    color:#1e3d72;
+    margin-bottom:3rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:2rem;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:1.5rem;
+}
+
+.card h3{
+    color:#1e3d72;
+    margin-bottom:10px;
+}
+
+/* FORM */
+.form-section{
+    background:white;
+}
+
+.form-container{
+    max-width:900px;
+    margin:auto;
+    background:linear-gradient(145deg,#ffffff,#eef3ff);
+    border-radius:25px;
+    padding:3rem;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+    border:3px solid #2c5aa0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:0.5rem;
+    font-weight:600;
+    color:#1e3d72;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:1rem;
+    border:2px solid #dbe4ff;
+    border-radius:12px;
+    font-size:1rem;
+}
+
+#preview{
+    max-width:150px;
+    display:none;
+    border-radius:15px;
+    margin-top:20px;
+    border:4px solid #2c5aa0;
+}
+
+.submit-btn{
+    width:100%;
+    padding:1.2rem;
+    margin-top:2rem;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#2c5aa0,#1e3d72);
+    color:white;
+    font-size:1.1rem;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.success-message{
+    display:none;
+    background:#d4edda;
+    color:#155724;
+    padding:2rem;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:2rem;
+}
+
+/* WARNA SECTION */
+.news-section,
+.program-section,
+.mapel-section{
+    background:#eef4ff;
+}
+
+.teacher-section,
+.info-section,
+.facility-section{
+    background:white;
+}
+
+/* SLIDER FASILITAS */
+.slider-fasilitas{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+}
+
+.facility-wrapper{
+    position:relative;
+    width:100%;
+    height:540px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.facility-slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.facility-slide.activeFacility{
+    opacity:1;
+}
+
+.facility-slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(55%);
+}
+
+.facility-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    width:80%;
+}
+
+.facility-text h2{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.facility-text p{
+    font-size:1.2rem;
+}
+
+.slide-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,0.85);
+    border:none;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    font-size:2rem;
+    cursor:pointer;
+    z-index:10;
+}
+
+.left{
+    left:20px;
+}
+
+.right{
+    right:20px;
+}
+
+/* FOOTER */
+footer{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:3rem 1rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .slide-text h1{
+        font-size:2.2rem;
+    }
+
+    .slider-header{
+        height:75vh;
+    }
+
+    .form-container{
+        padding:1.5rem;
+    }
+
+    .facility-wrapper{
+        height:350px;
+    }
+
+    .facility-text h2{
+        font-size:2rem;
+    }
+
+    .facility-text p{
+        font-size:1rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">🏫 SMP IGS</div>
+
+<ul class="nav-links">
+<li><a href="#form">Daftar</a></li>
+<li><a href="#berita">Berita</a></li>
+<li><a href="#guru">Guru</a></li>
+<li><a href="#program">Program</a></li>
+<li><a href="#mapel">Mapel</a></li>
+<li><a href="#fasilitas">Fasilitas</a></li>
+<li><a href="#info">Info</a></li>
+</ul>
+
+<a href="#form" class="cta-button">Daftar</a>
+</nav>
+</div>
+</header>
+
+<section class="slider-header">
+
+<div class="slides active">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400">
+<div class="slide-text">
+<h1>SMP IGS Modern School</h1>
+<p>Sekolah unggulan berbasis teknologi dan karakter</p>
+</div>
+</div>
+
+<div class="slides">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1400">
+<div class="slide-text">
+<h1>Prestasi Nasional</h1>
+<p>Pembinaan akademik, karakter, dan olimpiade</p>
+</div>
+</div>
+
+<div class="slides">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1400">
+<div class="slide-text">
+<h1>Fasilitas Lengkap</h1>
+<p>Kelas nyaman, perpustakaan, olahraga, dan AC dingin</p>
+</div>
+</div>
+
+</section>
+
+<section class="form-section" id="form">
+<div class="container">
+
+<h2 class="section-title">Registrasi Pendaftaran Online</h2>
+
+<div class="form-container">
+
+<div id="successMessage" class="success-message">
+<h3>✅ Pendaftaran Berhasil!</h3>
+<p>Terima kasih telah mendaftar di SMP IGS.</p>
+<p>No Registrasi: <strong id="regNumber"></strong></p>
+</div>
+
+<form id="registrationForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Nama Lengkap *</label>
+<input type="text" id="nama" required>
+</div>
+
+<div class="form-group">
+<label>NISN *</label>
+<input type="text" id="nisn" maxlength="10" required>
+</div>
+
+<div class="form-group">
+<label>Tempat Lahir *</label>
+<input type="text" id="tempatLahir" required>
+</div>
+
+<div class="form-group">
+<label>Tanggal Lahir *</label>
+<input type="date" id="tanggalLahir" required>
+</div>
+
+<div class="form-group">
+<label>Jenis Kelamin *</label>
+<select id="jenisKelamin" required>
+<option value="">Pilih</option>
+<option>Laki-laki</option>
+<option>Perempuan</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Alamat *</label>
+<input type="text" id="alamat" required>
+</div>
+
+<div class="form-group">
+<label>No WhatsApp *</label>
+<input type="tel" id="noTelp" placeholder="08xxxxxxxxxx" required>
+</div>
+
+<div class="form-group">
+<label>Asal Sekolah *</label>
+<input type="text" id="asalSD" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="form-group">
+<label>Pilih Program *</label>
+<select id="programSelect" required>
+<option value="">Pilih Program</option>
+<option>Reguler</option>
+<option>Olimpiade</option>
+<option>Digital Class</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Upload Foto *</label>
+<input type="file" id="foto" accept="image/*" required>
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<img id="preview">
+</div>
+
+<div style="margin-top:20px;">
+<label>
+<input type="checkbox" id="agree">
+Data yang diisi sudah benar
+</label>
+</div>
+
+<button type="submit" class="submit-btn">📝 Kirim Pendaftaran</button>
+
+</form>
+</div>
+</div>
+</section>
+
+<section class="news-section" id="berita">
+<div class="container">
+<h2 class="section-title">📰 Berita Sekolah</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200">
+<div class="card-content">
+<h3>Juara Olimpiade Nasional</h3>
+<p>Siswa SMP IGS berhasil meraih prestasi akademik tingkat nasional.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200">
+<div class="card-content">
+<h3>Laboratorium Komputer</h3>
+<p>Fasilitas digital disiapkan untuk pembelajaran coding dan multimedia.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200">
+<div class="card-content">
+<h3>Kegiatan Belajar Modern</h3>
+<p>Pembelajaran dilakukan secara aktif, kreatif, dan berbasis teknologi.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="teacher-section" id="guru">
+<div class="container">
+
+<h2 class="section-title">👨‍🏫 Guru SMP IGS</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-content">
+<h3>Ms. Reni, Ms. Merry, Sr. Ilham</h3>
+<p>Guru Matematika</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Ms. Nadia, Ms. Tiara, Sr. Bilal</h3>
+<p>Guru Bahasa Inggris</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Sr. Dendi, Ms. Intan</h3>
+<p>Guru IPA dan IPS</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="program-section" id="program">
+<div class="container">
+
+<h2 class="section-title">🎓 Program Unggulan</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-content">
+<h3>💻 Digital Class</h3>
+<p>Pembelajaran teknologi, informatika, coding, dan multimedia.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>🏆 Olimpiade</h3>
+<p>Pembinaan Matematika, IPA, IPS, dan Bahasa Inggris.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>🌎 TOEFL Program</h3>
+<p>Pembelajaran Bahasa Inggris dasar untuk persiapan TOEFL.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="mapel-section" id="mapel">
+<div class="container">
+
+<h2 class="section-title">📚 Mata Pelajaran</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200">
+<div class="card-content">
+<h3>📖 Bahasa Indonesia</h3>
+<p>Literasi, membaca, menulis, dan presentasi.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200">
+<div class="card-content">
+<h3>➗ Matematika</h3>
+<p>Logika, hitungan, dan pemecahan masalah.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1200">
+<div class="card-content">
+<h3>🧪 IPA</h3>
+<p>Sains, eksperimen, dan praktikum sederhana.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200">
+<div class="card-content">
+<h3>🌍 IPS</h3>
+<p>Sejarah, ekonomi, geografi, dan sosial.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200">
+<div class="card-content">
+<h3>💻 Informatika</h3>
+<p>Coding, komputer, desain, dan teknologi digital.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200">
+<div class="card-content">
+<h3>🇬🇧 Bahasa Inggris</h3>
+<p>Speaking, grammar, vocabulary, dan conversation.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="facility-section" id="fasilitas">
+<div class="container">
+
+<h2 class="section-title">🏫 Fasilitas Sekolah</h2>
+
+<div class="slider-fasilitas">
+
+<button class="slide-btn left" onclick="prevFacility()">❮</button>
+
+<div class="facility-wrapper">
+
+<div class="facility-slide activeFacility">
+<img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1400">
+<div class="facility-text">
+<h2>📚 Perpustakaan</h2>
+<p>Perpustakaan nyaman untuk membaca, belajar, dan mencari referensi.</p>
+</div>
+</div>
+
+<div class="facility-slide">
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1400">
+<div class="facility-text">
+<h2>⚽ Lapangan Olahraga</h2>
+<p>Fasilitas olahraga disediakan untuk futsal, basket, voli, dan kegiatan fisik.</p>
+</div>
+</div>
+
+<div class="facility-slide">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1400">
+<div class="facility-text">
+<h2>❄️ Kelas AC Dingin</h2>
+<p>Ruang kelas dibuat nyaman dengan AC dingin dan suasana belajar tenang.</p>
+</div>
+</div>
+
+<div class="facility-slide">
+<img src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1400">
+<div class="facility-text">
+<h2>💻 Laboratorium Komputer</h2>
+<p>Laboratorium komputer mendukung pembelajaran digital dan coding.</p>
+</div>
+</div>
+
+</div>
+
+<button class="slide-btn right" onclick="nextFacility()">❯</button>
+
+</div>
+</div>
+</section>
+
+<section class="info-section" id="info">
+<div class="container">
+
+<h2 class="section-title">Kenapa Pilih SMP IGS?</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-content">
+<h3>🎯 Fasilitas Lengkap</h3>
+<p>Perpustakaan, olahraga, kelas AC, dan laboratorium komputer tersedia.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>🏆 Prestasi</h3>
+<p>Pembinaan siswa diarahkan pada akademik, karakter, dan kompetisi.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>💰 Beasiswa</h3>
+<p>Program bantuan tersedia untuk siswa berprestasi dan membutuhkan.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<h3>SMP Swasta Sumsel IGS</h3>
+<p>
+📍 Palembang, Sumatra Selatan<br><br>
+📞 0812-3456-7890<br><br>
+✉️ info@smpigs.sch.id
+</p>
+</div>
+</footer>
+
+<script>
+/* SLIDER UTAMA */
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slides");
+
+function showSlides(){
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slideIndex++;
+
+    if(slideIndex > slides.length){
+        slideIndex = 1;
+    }
+
+    slides[slideIndex-1].classList.add("active");
+
+    setTimeout(showSlides,4000);
+}
+
+showSlides();
+
+/* PREVIEW FOTO */
+document.getElementById("foto").addEventListener("change",function(e){
+    const file = e.target.files[0];
+
+    if(file){
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            const preview = document.getElementById("preview");
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+
+/* SUBMIT FORM */
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const nisn = document.getElementById("nisn").value;
+    const phone = document.getElementById("noTelp").value;
+
+    if(!/^[0-9]+$/.test(nisn)){
+        alert("NISN harus angka!");
+        return;
+    }
+
+    if(!/^08[0-9]{8,12}$/.test(phone)){
+        alert("Nomor WhatsApp tidak valid!");
+        return;
+    }
+
+    if(!document.getElementById("agree").checked){
+        alert("Harap centang persetujuan!");
+        return;
+    }
+
+    const reg = "IGS" + Date.now();
+
+    document.getElementById("regNumber").textContent = reg;
+    document.getElementById("successMessage").style.display = "block";
+
+    form.reset();
+    document.getElementById("preview").style.display = "none";
+
+    window.scrollTo({
+        top:document.getElementById("successMessage").offsetTop - 100,
+        behavior:"smooth"
+    });
+});
+
+/* SLIDER FASILITAS */
+let facilityIndex = 0;
+const facilitySlides = document.querySelectorAll(".facility-slide");
+
+function showFacility(index){
+    facilitySlides.forEach(slide=>{
+        slide.classList.remove("activeFacility");
+    });
+
+    facilitySlides[index].classList.add("activeFacility");
+}
+
+function nextFacility(){
+    facilityIndex++;
+
+    if(facilityIndex >= facilitySlides.length){
+        facilityIndex = 0;
+    }
+
+    showFacility(facilityIndex);
+}
+
+function prevFacility(){
+    facilityIndex--;
+
+    if(facilityIndex < 0){
+        facilityIndex = facilitySlides.length - 1;
+    }
+
+    showFacility(facilityIndex);
+}
+
+setInterval(nextFacility,4000);
+</script>
+
+</body>
+</html>
